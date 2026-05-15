@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMO NETWORK TEAM | Mua bán tài nguyên MMO</title>
+  <style>
+    :root {
+      --blue: #08aeea;
+      --blue-dark: #0078c8;
+      --blue-light: #e9f8ff;
+      --text: #243044;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --bg: #f4f8fb;
+      --danger: #ff4d4f;
+      --success: #19c37d;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 30px));
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, #00aeef, #008de0);
+      color: white;
+      font-size: 14px;
+    }
+
+    .top-bar .container {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .main-header {
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .header-row {
+      height: 100px;
+      display: grid;
+      grid-template-columns: 300px 1fr 320px;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--blue);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--blue), #64dfff);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      box-shadow: 0 8px 20px rgba(0, 174, 239, 0.35);
+    }
+
+    .logo strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 11px;
+      color: var(--blue-dark);
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 50px;
+      border: 2px solid var(--blue);
+      border-radius: 10px;
+      padding: 0 52px 0 18px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-box button {
+      position: absolute;
+      right: 7px;
+      top: 7px;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: white;
+      color: var(--blue-dark);
+      font-size: 20px;
+    }
+
+    .account-area {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+
+    .circle-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      display: grid;
+      place-items: center;
+      position: relative;
+      font-size: 19px;
+    }
+
+    .badge {
+      position: absolute;
+      top: -6px;
+      right: -3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .login-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dde9ff, #ffffff);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+    }
+
+    .login-mini strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .login-mini span {
+      color: blue;
+      font-weight: 800;
+    }
+
+    .nav-wrap {
+      background: white;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 28px;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .support-info {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      color: #374151;
+      flex-wrap: wrap;
+    }
+
+    .support-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .support-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+    }
+
+    .hero-space {
+      padding: 38px 0 20px;
+    }
+
+    .notice-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .warning-box,
+    .policy-box {
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .warning-box {
+      background: #fff0f0;
+      border-left: 5px solid var(--danger);
+    }
+
+    .policy-box {
+      background: #eaf7ff;
+      border-left: 5px solid var(--blue);
+    }
+
+    .policy-box a {
+      color: #006bd6;
+      font-weight: 800;
+    }
+
+    .quick-help {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      color: #0078d7;
+      font-weight: 900;
+    }
+
+    .help-btn {
+      background: white;
+      padding: 10px 18px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+      color: #111827;
+    }
+
+    .section-title {
+      margin: 22px 0 14px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, var(--blue), #00a1e4);
+      color: white;
+      padding: 15px 20px;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 7px 14px rgba(0, 0, 0, 0.23);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .section-title small {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 130px 1fr 145px;
+      gap: 16px;
+      align-items: center;
+      transition: 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: var(--blue);
+    }
+
+    .product-img {
+      width: 130px;
+      height: 130px;
+      border-radius: 10px;
+      background: radial-gradient(circle at top, #2fe4ff, #111827 65%);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 42px;
+      font-weight: 900;
+    }
+
+    .product-info h3 {
+      font-size: 16px;
+      text-transform: uppercase;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .stock {
+      display: inline-block;
+      background: #c026d3;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .product-buy {
+      text-align: center;
+    }
+
+    .price {
+      border: 1px solid #ff70a6;
+      color: #ff2f75;
+      border-radius: 8px;
+      padding: 12px;
+      font-weight: 900;
+      margin-bottom: 14px;
+      background: #fff7fb;
+    }
+
+    .buy-btn {
+      width: 100%;
+      padding: 13px 10px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      transition: 0.2s;
+    }
+
+    .buy-btn:hover {
+      background: var(--blue-dark);
+    }
+
+    .footer {
+      background: white;
+      margin-top: 50px;
+      padding: 40px 0 0;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      line-height: 1.8;
+    }
+
+    .footer h2 {
+      margin-bottom: 18px;
+    }
+
+    .copyright {
+      margin-top: 35px;
+      background: var(--blue);
+      color: white;
+      padding: 18px;
+      border-radius: 10px 10px 0 0;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .floating-chat {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .floating-chat span {
+      background: white;
+      color: #006ee6;
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      font-weight: 900;
+    }
+
+    .floating-chat button {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #006ee6;
+      color: white;
+      box-shadow: 0 0 0 8px rgba(0, 110, 230, 0.18);
+      font-size: 18px;
+    }
+
+    .popup-overlay,
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .popup-overlay.active,
+    .login-overlay.active {
+      display: flex;
+    }
+
+    .popup,
+    .login-box {
+      width: min(640px, 100%);
+      background: white;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .popup-head,
+    .login-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid #e5e7eb;
+      font-weight: 900;
+    }
+
+    .close-btn {
+      background: transparent;
+      font-size: 28px;
+      color: #6b7280;
+    }
+
+    .popup-body {
+      padding: 24px;
+      max-height: 76vh;
+      overflow: auto;
+    }
+
+    .popup-panel {
+      border: 4px solid #7d8cff;
+      border-radius: 14px;
+      padding: 30px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      background: white;
+    }
+
+    .popup-panel h2 {
+      margin-bottom: 18px;
+      font-size: 25px;
+    }
+
+    .popup-panel p {
+      line-height: 1.7;
+      color: #4b5563;
+    }
+
+    .zalo-join {
+      margin-top: 22px;
+      background: linear-gradient(90deg, #17c964, #15b851);
+      color: white;
+      border-radius: 999px;
+      padding: 16px 30px;
+      box-shadow: 0 10px 25px rgba(21, 184, 81, 0.35);
+      font-size: 16px;
+    }
+
+    .sale-panel {
+      text-align: center;
+      padding: 28px;
+      color: white;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #7c3aed, #7dd3fc);
+    }
+
+    .sale-panel h2 {
+      margin-bottom: 18px;
+    }
+
+    .sale-card {
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px auto;
+      max-width: 430px;
+      font-weight: 900;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .countdown div {
+      width: 72px;
+      padding: 12px 6px;
+      background: rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      font-weight: 900;
+    }
+
+    .login-body {
+      padding: 24px;
+    }
+
+    .portal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .portal-tab {
+      padding: 16px;
+      border-radius: 12px;
+      background: #eef6ff;
+      color: var(--blue-dark);
+      border: 2px solid transparent;
+      text-align: left;
+    }
+
+    .portal-tab.active {
+      background: var(--blue);
+      color: white;
+      border-color: #006ab6;
+    }
+
+    .portal-tab strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 800;
+    }
+
+    .form-group input {
+      width: 100%;
+      height: 48px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0 14px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .form-group input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(8, 174, 234, 0.15);
+    }
+
+    .login-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .submit-login {
+      background: var(--blue);
+      color: white;
+      border-radius: 10px;
+      padding: 14px 22px;
+      min-width: 170px;
+    }
+
+    .ghost-link {
+      color: var(--blue-dark);
+      background: transparent;
+      font-weight: 800;
+    }
+
+    .mobile-login-btn {
+      display: none;
+      background: var(--blue);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 9px;
+    }
+
+    @media (max-width: 980px) {
+      .header-row {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 22px 0;
+      }
+
+      .account-area {
+        justify-content: flex-start;
+      }
+
+      .product-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-bar .container,
+      .nav-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .product-card {
+        grid-template-columns: 1fr;
+      }
+
+      .product-img {
+        width: 100%;
+      }
+
+      .login-mini {
+        display: none;
+      }
+
+      .mobile-login-btn {
+        display: inline-block;
+      }
+
+      .portal-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-chat span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container">
+      <div>MMO NETWORK TEAM | Mua bán tài nguyên MMO - Dịch vụ tự động 24/7, uy tín, nhanh chóng</div>
+      <div class="top-links">
+        <a href="#">🌐 Vietnamese</a>
+        <a href="#">💰 VND</a>
+        <a href="#">Chính sách</a>
+        <a href="#">FAQ</a>
+        <a href="#">Liên hệ</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container header-row">
+      <a class="logo" href="#">
+        <div class="logo-mark">M</div>
+        <div>
+          <strong>MMO NETWORK TEAM</strong>
+          <span>TẠP HÓA MMO - UY TÍN - TỰ ĐỘNG</span>
+        </div>
+      </a>
+
+      <form class="search-box" onsubmit="searchProduct(event)">
+        <input id="searchInput" type="text" placeholder="Tìm kiếm sản phẩm..." />
+        <button type="submit">⌕</button>
+      </form>
+
+      <div class="account-area">
+        <button class="circle-btn" title="Giỏ hàng">🛒</button>
+        <button class="circle-btn" title="Yêu thích">♥<span class="badge">0</span></button>
+        <button class="circle-btn" title="Nạp tiền">🏦</button>
+        <button class="mobile-login-btn" onclick="openLogin()">Đăng nhập</button>
+        <button class="login-mini" onclick="openLogin()">
+          <div class="avatar">👤</div>
+          <div>
+            <strong>ĐĂNG NHẬP</strong>
+            <span>0đ</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="container nav-row">
+      <div class="nav-menu">
+        <a href="#">Trang chủ</a>
+        <a href="#products">Sản phẩm ▾</a>
+        <a href="#">Nạp tiền ▾</a>
+        <a href="#">Lịch sử ▾</a>
+        <a href="#">Blogs</a>
+        <a href="#">Tài liệu API</a>
+      </div>
+      <div class="support-info">
+        <div class="support-item"><span class="support-icon">✈</span><span>Hotline<br /><b>MMONETWORKTEAM</b></span></div>
+        <div class="support-item"><span class="support-icon">✉</span><span>Email<br /><b>support@mmonetworkteam.vn</b></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="hero-space">
+    <div class="container">
+      <section class="notice-card">
+        <div class="warning-box">
+          <h3>Tuyên bố miễn trừ trách nhiệm (Quan trọng)</h3>
+          <p>Website chỉ cung cấp tài nguyên và dịch vụ phục vụ quảng cáo, kinh doanh hợp pháp.</p>
+          <p>Chúng tôi không chịu trách nhiệm nếu khách hàng sử dụng sai mục đích hoặc vi phạm pháp luật Việt Nam.</p>
+          <p><b>Nghiêm cấm</b> dùng tài nguyên để lừa đảo, chiếm đoạt tài sản, chống phá Nhà nước hoặc thực hiện hành vi trái pháp luật.</p>
+        </div>
+
+        <div class="policy-box">
+          <h3>Chính sách bảo hành - lưu ý khi mua</h3>
+          <p>Tất cả sản phẩm được bảo hành theo chế độ ghi ở đầu trang và ghi chú dưới tên sản phẩm. Vui lòng đọc kỹ trước khi bấm mua hàng.</p>
+          <p><a href="#">→ Click để đọc chính sách bảo hành & lưu ý</a></p>
+          <div class="quick-help">
+            <span>→ Hỗ trợ nhanh:</span>
+            <button class="help-btn">Zalo</button>
+            <button class="help-btn">Telegram</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="products">
+        <div class="section-title">
+          <span>🎯 TÀI NGUYÊN MMO PHỔ BIẾN</span>
+          <small>Tự động 24/7</small>
+        </div>
+        <div class="product-grid">
+          <article class="product-card" data-name="tài khoản quảng cáo việt">
+            <div class="product-img">ADS</div>
+            <div class="product-info">
+              <h3>Tài nguyên quảng cáo Việt - hỗ trợ chạy chiến dịch hợp lệ</h3>
+              <span class="stock">Kho hàng: 120</span>
+            </div>
+            <div class="product-buy">
+              <div class="price">35.000đ</div>
+              <button class="buy-btn" onclick="addToCart('Tài nguyên quảng cáo Việt')">MUA NGAY</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="tool quản lý đơn hàng">
+            <div class="product-img">BOT</div>
+            <div class="product-info">
+              <h3>Tool quản lý đơn hàng MMO - bản demo giao diện</h3>
+              <span class="stock">Kho hàng: 42</span>
+            </div>
+            <div class="product-buy">
+              <div class="price">99.000đ</div>
+              <button class="buy-btn" onclick="addToCart('Tool quản lý đơn hàng')">MUA NGAY</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-title">
+          <span>📱 TIKTOK - LIVESTUDIO</span>
+          <small>Sản phẩm mẫu</small>
+        </div>
+        <div class="product-grid">
+          <article class="product-card" data-name="tiktok live studio việt">
+            <div class="product-img">TK</div>
+            <div class="product-info">
+              <h3>TikTok Việt mở sàn live - livestudio - sản phẩm mẫu</h3>
+              <span class="stock">Kho hàng: 77</span>
+            </div>
+            <div class="product-buy">
+              <div class="price">20.000đ</div>
+              <button class="buy-btn" onclick="addToCart('TikTok Việt Livestudio')">MUA NGAY</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-title"><span>🛒 TIKTOK VIỆT MỞ GIỎ HÀNG - TIẾP THỊ LIÊN KẾT</span></div>
+        <div class="section-title"><span>🌍 TIKTOK NGOẠI MỞ SÀN LIVE - LIVESTUDIO</span></div>
+        <div class="section-title"><span>🎨 ADOBE - SUNO - GAMMA</span></div>
+        <div class="section-title"><span>🧩 DỊCH VỤ MMO KHÁC</span></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo" href="#">
+          <div class="logo-mark">M</div>
+          <div>
+            <strong>MMO NETWORK TEAM</strong>
+            <span>TẠP HÓA MMO - UY TÍN - TỰ ĐỘNG</span>
+          </div>
+        </a>
+        <p style="margin-top:18px">Mua bán tài nguyên MMO, dịch vụ tự động 24/7, hỗ trợ nhanh, giá tốt, đội ngũ tư vấn nhiệt tình.</p>
+      </div>
+      <div>
+        <h2>Liên hệ</h2>
+        <p>✉ support@mmonetworkteam.vn</p>
+        <p>✈ MMONETWORKTEAM</p>
+      </div>
+      <div>
+        <h2>Liên kết</h2>
+        <p>Chính sách</p>
+        <p>Câu hỏi thường gặp</p>
+        <p>Liên hệ chúng tôi</p>
+        <p>Tài liệu API</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="copyright">© All Copyrights Reserved by MMO NETWORK TEAM | Mua bán tài nguyên MMO</div>
+    </div>
+  </footer>
+
+  <div class="floating-chat">
+    <span>Chat hỗ trợ</span>
+    <button>Zalo</button>
+  </div>
+
+  <div id="popupOverlay" class="popup-overlay active">
+    <div class="popup">
+      <div class="popup-head">
+        <span>🔔 Thông báo</span>
+        <button class="close-btn" onclick="closePopup()">×</button>
+      </div>
+      <div class="popup-body">
+        <div class="popup-panel">
+          <h2>📢 THÔNG BÁO QUAN TRỌNG</h2>
+          <p>Tất cả sản phẩm được bảo hành theo chế độ ghi trên trang dưới tên sản phẩm.</p>
+          <p><b>Vui lòng đọc kỹ trước khi mua.</b></p>
+          <button class="zalo-join">THAM GIA NHÓM ZALO</button>
+        </div>
+        <div class="sale-panel">
+          <h2>💥 FLASH SALE NHIỀU SẢN PHẨM 💥</h2>
+          <div class="sale-card">⚡ HÔM NAY GIẢM SỐC ⚡<br />Ưu đãi nổi bật trong ngày - số lượng có hạn</div>
+          <p>⏳ Kết thúc vào 00:00 hôm nay</p>
+          <div class="countdown">
+            <div><span id="h">00</span><br />GIỜ</div>
+            <div><span id="m">00</span><br />PHÚT</div>
+            <div><span id="s">00</span><br />GIÂY</div>
+          </div>
+          <p><b>Đội ngũ chúng tôi cam kết tạo ra nhiều sản phẩm chất lượng tới tay quý khách hàng</b></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-box">
+      <div class="login-head">
+        <span>Đăng nhập hệ thống</span>
+        <button class="close-btn" onclick="closeLogin()">×</button>
+      </div>
+      <div class="login-body">
+        <div class="portal-tabs">
+          <button id="userTab" class="portal-tab active" onclick="choosePortal('user')">
+            <strong>Cổng User</strong>
+            Khách hàng mua tài nguyên MMO
+          </button>
+          <button id="ctvTab" class="portal-tab" onclick="choosePortal('ctv')">
+            <strong>Cổng CTV</strong>
+            Cộng tác viên / đại lý bán hàng
+          </button>
+        </div>
+
+        <form onsubmit="loginDemo(event)">
+          <div class="form-group">
+            <label id="accountLabel">Tài khoản User</label>
+            <input type="text" placeholder="Nhập tài khoản hoặc email" required />
+          </div>
+          <div class="form-group">
+            <label>Mật khẩu</label>
+            <input type="password" placeholder="Nhập mật khẩu" required />
+          </div>
+          <div class="login-actions">
+            <button class="submit-login" type="submit">ĐĂNG NHẬP</button>
+            <button class="ghost-link" type="button">Quên mật khẩu?</button>
+            <button class="ghost-link" type="button">Đăng ký tài khoản</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentPortal = 'user';
+    let cartCount = 0;
+
+    function closePopup() {
+      document.getElementById('popupOverlay').classList.remove('active');
+    }
+
+    function openLogin() {
+      document.getElementById('loginOverlay').classList.add('active');
+    }
+
+    function closeLogin() {
+      document.getElementById('loginOverlay').classList.remove('active');
+    }
+
+    function choosePortal(type) {
+      currentPortal = type;
+      const userTab = document.getElementById('userTab');
+      const ctvTab = document.getElementById('ctvTab');
+      const label = document.getElementById('accountLabel');
+
+      if (type === 'user') {
+        userTab.classList.add('active');
+        ctvTab.classList.remove('active');
+        label.textContent = 'Tài khoản User';
+      } else {
+        ctvTab.classList.add('active');
+        userTab.classList.remove('active');
+        label.textContent = 'Tài khoản CTV';
+      }
+    }
+
+    function loginDemo(event) {
+      event.preventDefault();
+      alert(currentPortal === 'user'
+        ? 'Demo: Đăng nhập cổng User thành công.'
+        : 'Demo: Đăng nhập cổng CTV thành công.');
+      closeLogin();
+    }
+
+    function addToCart(productName) {
+      cartCount++;
+      alert('Đã thêm vào giỏ hàng: ' + productName + '\nLưu ý: Đây là giao diện demo, chưa kết nối thanh toán/backend.');
+    }
+
+    function searchProduct(event) {
+      event.preventDefault();
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cards = document.querySelectorAll('.product-card');
+
+      cards.forEach(card => {
+        const name = card.dataset.name || '';
+        card.style.display = name.includes(keyword) || keyword === '' ? 'grid' : 'none';
+      });
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const end = new Date();
+      end.setHours(24, 0, 0, 0);
+      const diff = end - now;
+
+      const h = String(Math.floor(diff / 1000 / 60 / 60)).padStart(2, '0');
+      const m = String(Math.floor(diff / 1000 / 60) % 60).padStart(2, '0');
+      const s = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
+
+      document.getElementById('h').textContent = h;
+      document.getElementById('m').textContent = m;
+      document.getElementById('s').textContent = s;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closePopup();
+        closeLogin();
+      }
+    });
+  </script>
+</body>
+</html>
